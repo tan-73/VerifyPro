@@ -42,10 +42,8 @@ class SimpleRunner:
         fastapi_dir = self.script_dir / "server" / "fastapi_service"
         
         process = subprocess.Popen(
-            ["python", "run.py"],
-            cwd=fastapi_dir,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
+            [sys.executable, "run.py"],
+            cwd=fastapi_dir
         )
         self.processes.append(process)
         return process
@@ -58,12 +56,11 @@ class SimpleRunner:
         env = os.environ.copy()
         env["PORT"] = "8080"
         
+        npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
         process = subprocess.Popen(
-            ["npm", "run", "dev"],
+            [npm_cmd, "run", "dev"],
             cwd=express_dir,
-            env=env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
+            env=env
         )
         self.processes.append(process)
         return process
@@ -73,11 +70,10 @@ class SimpleRunner:
         print(f"{Colors.GREEN}Starting Frontend...{Colors.NC}")
         client_dir = self.script_dir / "client"
         
+        npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
         process = subprocess.Popen(
-            ["npm", "run", "dev"],
-            cwd=client_dir,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
+            [npm_cmd, "run", "dev"],
+            cwd=client_dir
         )
         self.processes.append(process)
         return process
